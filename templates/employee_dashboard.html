@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>My Leave Requests</h2>
+
+    <div class="top-bar">
+        <a href="/apply">Apply Leave</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <ul>
+        {% for l in leaves %}
+        <li>
+            <strong>{{ l[2] }}</strong><br>
+            {{ l[3] }} to {{ l[4] }}<br>
+            <small>Status: {{ l[6] }}</small>
+        </li>
+        {% else %}
+        <li>No leave requests found</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>

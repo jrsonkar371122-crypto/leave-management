@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>All Leave Requests</h2>
+
+    <div class="top-bar">
+        <span></span>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <ul>
+        {% for l in leaves %}
+        <li>
+            <strong>{{ l[7] }}</strong><br>
+            {{ l[2] }} | {{ l[3] }} to {{ l[4] }}<br>
+            <small>Status: {{ l[6] }}</small><br><br>
+
+            <a href="/update/{{ l[0] }}/Approved">Approve</a> |
+            <a href="/update/{{ l[0] }}/Rejected">Reject</a>
+        </li>
+        {% else %}
+        <li>No leave requests available</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
